@@ -9,15 +9,15 @@ Choose a device and an error in the GUI, then the app shows:
 
 ## Release Status
 
-Public release distribution is not enabled yet.
+Release packaging is available through the included scripts.
 
-For now, use the prepackaged application under `dist/Troubleshooter`.
-An archived ZIP package of this folder is also included in the repository for convenience.
+Build output is created under `dist/Troubleshooter`.
+You can run this folder directly or archive it as a ZIP for distribution.
 
-Important platform note:
+Platform note:
 
-- The current prepackaged artifact is prepared from Windows.
-- macOS and other Unix-based distro users should compile from source on their own system.
+- Build and run scripts are provided for both Windows and macOS/Linux.
+- If you receive platform-specific runtime issues, build the release package on the target OS.
 
 ## Package Naming Convention
 
@@ -55,13 +55,18 @@ Use the same launcher names in both source and packaged folders: run.bat on Wind
 
 ### Path A: End Users (recommended)
 
-Windows users can use the prepackaged build in `dist/Troubleshooter` (or the included ZIP in this repository).
-macOS and Unix-based distro users should use Path B and compile from source.
+Use `dist/Troubleshooter` (or a ZIP made from it).
+
+- Windows: run `dist/Troubleshooter/run.bat`
+- macOS/Linux: run `dist/Troubleshooter/run.sh`
+
+You can also run `dist/Troubleshooter/app/troubleshooter.lnk` directly, it's a shorcut to the main path.
+The release build copies `scripts/` and `assets/` into both `dist/Troubleshooter` and `dist/Troubleshooter/app` so relative paths resolve in either launch mode.
 
 ### Path B: Developers (run from source)
 
 From the project root, run one command. The script compiles and launches the app automatically.
-Source mode only requires Java tools; SBCL and SWI-Prolog are checked later when the packaged app runs.
+Source mode requires Java tools to compile and run. The app logic also requires SBCL and SWI-Prolog at runtime.
 
 - Windows:
 
@@ -92,11 +97,11 @@ Commands required on PATH for end users:
 
 Quick end-user setup:
 
-1. Open `dist/Troubleshooter` directly, or extract the included packaged ZIP from this repository
+1. Open `dist/Troubleshooter` directly, or extract a packaged ZIP
 2. Install SBCL and SWI-Prolog if needed
-3. Run `run.bat` on Windows
+3. Run `run.bat` on Windows or `run.sh` on macOS/Linux
 
-For macOS/Unix-based distro users: compile and run from source using `run.sh`.
+For macOS/Unix-based distro users, use `run.sh` from the packaged folder or compile from source.
 
 ### Developer dependencies (build from source or create releases)
 
@@ -191,15 +196,16 @@ The output is created in:
 
 - dist/Troubleshooter
 
-Recommended next step:
+Distribution note:
 
-1. Zip the `dist/Troubleshooter` folder
-2. Commit or share the ZIP directly until public releases are enabled
-3. Tell end users to use that package instead of running from source
+- Zip the `dist/Troubleshooter` folder and share that package with end users.
 
 Package contents:
 
+- troubleshooter.jar (shortcut JAR)
 - app/troubleshooter.jar
+- app/scripts/
+- app/assets/
 - runtime/ (bundled Java runtime from jlink)
 - scripts/
 - assets/
@@ -210,6 +216,15 @@ End users run:
 
 - Windows: dist/Troubleshooter/run.bat
 - macOS/Linux: dist/Troubleshooter/run.sh
+
+Optional launch modes:
+
+- Shortcut JAR: dist/Troubleshooter/troubleshooter.jar
+- Direct JAR: dist/Troubleshooter/app/troubleshooter.jar
+
+Maintainer note: `build-release.bat` and `build-release.sh` currently create `app/troubleshooter.jar`.
+If you use the shortcut JAR at `dist/Troubleshooter/troubleshooter.jar`, add it during packaging.
+
 
 ## Manual Build and Run
 
@@ -243,7 +258,12 @@ Install the missing dependency and ensure it is available on PATH.
 
 ### GUI opens but no diagnosis appears
 
-Run the app from the correct project folder so relative paths to scripts and assets resolve correctly.
+Use the packaged launchers (`run.bat` or `run.sh`) from `dist/Troubleshooter`, or run either packaged JAR:
+
+- `dist/Troubleshooter/troubleshooter.jar` (shortcut)
+- `dist/Troubleshooter/app/troubleshooter.jar` (direct app JAR)
+
+Current release builds include `scripts/` and `assets/` in both `dist/Troubleshooter` and `dist/Troubleshooter/app`.
 
 ### Java compile errors
 
@@ -258,4 +278,4 @@ Use JDK 17+ and re-run compilation.
 
 ## License
 
-No explicit license is currently provided.
+MIT License. See `LICENSE`.
