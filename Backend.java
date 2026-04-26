@@ -7,23 +7,23 @@ public class Backend{
     List<String> result = new ArrayList<>();
 
     try {
-        Process p = Runtime.getRuntime().exec(
+        Process p = Runtime.getRuntime().exec( // creating a process for lisp, run the clisp compiler script and set error check to local class definition 
                 new String[]{"sbcl", "--script", "run.lisp", error}
         );
 
-        BufferedReader reader = new BufferedReader(
+        BufferedReader reader = new BufferedReader( // using the java.io.* library to simplify string manipulation and read
                 new InputStreamReader(p.getInputStream())
         );
 
         String line;
-        while ((line = reader.readLine()) != null) {
+        while ((line = reader.readLine()) != null) { // go through each line (simplified via io lib)
             result.add(line);
         }
-
-        p.waitFor();
+        
+        p.waitFor(); // parks main thread until clisp script is finished executing completely
 
         if (result.isEmpty()) {
-            System.out.println("⚠ Lisp returned no steps.");
+            System.out.println("Lisp returned no steps.");
         }
 
     } catch (IOException e) {
