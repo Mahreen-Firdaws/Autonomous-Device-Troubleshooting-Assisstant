@@ -19,6 +19,8 @@ class Device {
 
     // Kept for CLI output support; currently unused in the GUI flow.
     // This artifact remains intentionally for potential CLI implementation.
+    // #FOR DEVS ONLY. Added SuppressWarnings("unused") to prevent error flags for team review - Dev note (Martin).
+    @SuppressWarnings("unused")
     void displayStatus() {
         // Prints the status of each part so the device can be checked quickly.
         System.out.println("\nDevice: " + name);

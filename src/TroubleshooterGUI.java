@@ -13,6 +13,7 @@ import java.util.List;
 import javax.swing.*;
 
 public class TroubleshooterGUI {
+    private static final String ICON_PATH = "assets/device.png";
 
     public static void main(String[] args) {
 
@@ -22,7 +23,7 @@ public class TroubleshooterGUI {
         frame.setLayout(new BorderLayout());
 
     
-        ImageIcon icon = new ImageIcon("device.png");
+        ImageIcon icon = new ImageIcon(ICON_PATH);
         frame.setIconImage(icon.getImage());
 
         String[] devices = {"Router", "Printer", "Laptop"};
@@ -70,18 +71,22 @@ public class TroubleshooterGUI {
             String device = (String) deviceBox.getSelectedItem();
             errorBox.removeAllItems();
 
-            if (device.equals("Router")) {
-                errorBox.addItem("no_internet");
-                errorBox.addItem("no_power");
-            } 
-            else if (device.equals("Printer")) {
-                errorBox.addItem("paper_jam");
-                errorBox.addItem("no_paper");
-                errorBox.addItem("no_ink");
-            } 
-            else if (device.equals("Laptop")) {
-                errorBox.addItem("no_internet");
-                errorBox.addItem("no_power");
+            switch (device) {
+                case "Router" -> {
+                    errorBox.addItem("no_internet");
+                    errorBox.addItem("no_power");
+                }
+                case "Printer" -> {
+                    errorBox.addItem("paper_jam");
+                    errorBox.addItem("no_paper");
+                    errorBox.addItem("no_ink");
+                }
+                case "Laptop" -> {
+                    errorBox.addItem("no_internet");
+                    errorBox.addItem("no_power");
+                }
+                default -> {
+                }
             }
         };
 
@@ -99,35 +104,41 @@ public class TroubleshooterGUI {
 
             Device device;
 
-            if (deviceType.equals("Router")) {
-                device = new Router(error);
-            } else if (deviceType.equals("Printer")) {
-                device = new Printer(error);
-            } else {
-                // Defaults to laptop because the dropdown only has three known device types.
-                device = new Laptop(error);
-            }
+            device = switch (deviceType) {
+                case "Router" -> new Router(error);
+                case "Printer" -> new Printer(error);
+                default -> new Laptop(error);
+            }; // Defaults to laptop because the dropdown only has three known device types.
 
             // Runs diagnosis using the selected device and error.
-            String detectedError = device.getError();
-            List<String> steps = Backend.callLisp(detectedError);
-            String cause = Backend.callProlog(detectedError);
+            try {
+                String detectedError = device.getError();
+                List<String> steps = Backend.callLisp(detectedError);
+                String cause = Backend.callProlog(detectedError);
 
-            output.setText("");
+                output.setText("");
 
-            output.append("=== DEVICE ===\n");
-            output.append(deviceType + "\n\n");
+                output.append("=== DEVICE ===\n");
+                output.append(deviceType + "\n\n");
 
-            output.append("=== ERROR ===\n");
-            output.append(detectedError + "\n\n");
+                output.append("=== ERROR ===\n");
+                output.append(detectedError + "\n\n");
 
-            output.append("=== TROUBLESHOOTING STEPS ===\n");
-            for (String step : steps) {
-                output.append("→ " + step + "\n");
+                output.append("=== TROUBLESHOOTING STEPS ===\n");
+                for (String step : steps) {
+                    output.append("→ " + step + "\n");
+                }
+
+                output.append("\n=== ROOT CAUSE ===\n");
+                output.append(cause);
+            } catch (Backend.DependencyMismatchException ex) {
+                JOptionPane.showMessageDialog(
+                        frame,
+                        ex.getMessage(),
+                        "Dependency Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
             }
-
-            output.append("\n=== ROOT CAUSE ===\n");
-            output.append(cause);
         });
 
         frame.setVisible(true);

@@ -18,14 +18,11 @@ class Printer extends Device {
 
 
         // The internal component changes based on the selected fault.
-        if (errorType.equals("paper_jam")) {
-            internal = new Component("Internal", new State("error", "paper_jam"));
-        } else if (errorType.equals("no_paper")) {
-            internal = new Component("Internal", new State("error", "no_paper"));
-        } else if (errorType.equals("no_ink")) {
-            internal = new Component("Internal", new State("error", "no_ink"));
-        } else {
-            internal = new Component("Internal", new State("working", "none"));
-        }
+        internal = switch (errorType) {
+            case "paper_jam" -> new Component("Internal", new State("error", "paper_jam"));
+            case "no_paper" -> new Component("Internal", new State("error", "no_paper"));
+            case "no_ink" -> new Component("Internal", new State("error", "no_ink"));
+            default -> new Component("Internal", new State("working", "none"));
+        };
     }
 }

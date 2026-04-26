@@ -11,14 +11,22 @@ import java.io.*;
 import java.util.*;
 
 public class Backend{
+    private static final String LISP_SCRIPT = "scripts/run.lisp";
+    private static final String PROLOG_RULES = "scripts/fault.pl";
 
-    static List<String> callLisp(String error) {
+    static class DependencyMismatchException extends Exception {
+        DependencyMismatchException(String message, Throwable cause) {
+            super(message, cause);
+        }
+    }
+
+    static List<String> callLisp(String error) throws DependencyMismatchException {
     List<String> result = new ArrayList<>();
 
     try {
     // Runs the Lisp script with the detected error code.
         Process p = Runtime.getRuntime().exec(
-                new String[]{"sbcl", "--script", "run.lisp", error}
+                new String[]{"sbcl", "--script", LISP_SCRIPT, error}
         );
 
     // Reads process output line by line using standard Java stream wrappers.
@@ -39,7 +47,11 @@ public class Backend{
         }
 
     } catch (IOException e) {
-        System.out.println(" Could not run Lisp. Check SBCL or file path.");
+        throw new DependencyMismatchException(
+                "A required runtime dependency is missing or mismatched. " +
+                "SBCL could not be started, or the Lisp script path is unavailable.",
+                e
+        );
     } catch (InterruptedException e) {
         System.out.println(" Lisp execution interrupted.");
     }
@@ -47,7 +59,7 @@ public class Backend{
     return result;
 }
 
-    static String callProlog(String error) {
+    static String callProlog(String error) throws DependencyMismatchException {
     String result = "";
 
     try {
@@ -55,7 +67,7 @@ public class Backend{
         Process p = Runtime.getRuntime().exec(
                 new String[]{
                         "swipl",
-                        "-s", "fault.pl",
+                "-s", PROLOG_RULES,
                 // -g runs this goal immediately and exits after halt.
                         "-g", "cause(" + error + ",X),write(X),halt."
                 }
@@ -76,7 +88,11 @@ public class Backend{
         }
 
     } catch (IOException e) {
-        System.out.println("Could not run Prolog. Check SWI-Prolog or file path.");
+        throw new DependencyMismatchException(
+                "A required runtime dependency is missing or mismatched. " +
+                "SWI-Prolog could not be started, or the Prolog rules file is unavailable.",
+                e
+        );
     } catch (InterruptedException e) {
         System.out.println("Prolog execution interrupted.");
     }
