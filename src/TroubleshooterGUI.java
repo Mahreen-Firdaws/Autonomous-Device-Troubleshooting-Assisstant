@@ -126,7 +126,7 @@ public class TroubleshooterGUI {
 
                 output.append("=== TROUBLESHOOTING STEPS ===\n");
                 for (String step : steps) {
-                    output.append("→ " + step + "\n");
+                    output.append("-> " + step + "\n");
                 }
 
                 output.append("\n=== ROOT CAUSE ===\n");
