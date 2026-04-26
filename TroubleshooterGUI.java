@@ -1,3 +1,12 @@
+/**
+ * Window for choosing a device, picking an error, and showing the result.
+ *
+ * @author Mahreen Rania
+ * @author Delasi Bright-Dokosi
+ * @author Martin Khlopin
+ * @author Nima Khodabandelu
+ * @version 2026-04-26
+ */
 import java.awt.*;
 import java.awt.event.*;
 import java.util.List;
@@ -56,6 +65,7 @@ public class TroubleshooterGUI {
         frame.add(centerPanel, BorderLayout.CENTER);
         frame.add(bottomPanel, BorderLayout.SOUTH);
 
+        // Updates available errors based on the selected device type.
         ActionListener updateErrors = e -> {
             String device = (String) deviceBox.getSelectedItem();
             errorBox.removeAllItems();
@@ -78,6 +88,7 @@ public class TroubleshooterGUI {
         deviceBox.addActionListener(updateErrors);
 
 
+        // Runs once on startup so the error dropdown is pre-filled.
         updateErrors.actionPerformed(null);
 
    
@@ -93,14 +104,15 @@ public class TroubleshooterGUI {
             } else if (deviceType.equals("Printer")) {
                 device = new Printer(error);
             } else {
+                // Defaults to laptop because the dropdown only has three known device types.
                 device = new Laptop(error);
             }
 
+            // Runs diagnosis using the selected device and error.
             String detectedError = device.getError();
             List<String> steps = Backend.callLisp(detectedError);
             String cause = Backend.callProlog(detectedError);
 
-            // Display Output
             output.setText("");
 
             output.append("=== DEVICE ===\n");

@@ -1,8 +1,18 @@
+/**
+ * Builds a router and sets the matching power or internet fault.
+ *
+ * @author Mahreen Rania
+ * @author Delasi Bright-Dokosi
+ * @author Martin Khlopin
+ * @author Nima Khodabandelu
+ * @version 2026-04-26
+ */
 class Router extends Device {
 
     Router(String errorType) {
         super("Router");
 
+        // Maps the requested router error to component states.
         if (errorType.equals("no_power")) {
             power = new Component("Power", new State("off", "no_power"));
         } else {

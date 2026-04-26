@@ -1,3 +1,8 @@
+% File: fault.pl
+% Authors: Mahreen Rania, Delasi Bright-Dokosi, Martin Khlopin, Nima Khodabandelu
+% Date: 2026-04-26
+% Description: Maps detected errors to the most likely root cause
+
 
 % CHECKS (facts)
 
@@ -60,4 +65,5 @@ cause(no_internet, wifi_disabled) :-
 
 
 % DEFAULT (BACKTRACK FALLBACK)
+% If no earlier rule matches, return unknown instead of failing the query
 cause(_, unknown).

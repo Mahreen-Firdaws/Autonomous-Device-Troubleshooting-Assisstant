@@ -1,3 +1,12 @@
+/**
+ * Runs the Lisp and Prolog helpers for troubleshooting output.
+ *
+ * @author Mahreen Rania
+ * @author Delasi Bright-Dokosi
+ * @author Martin Khlopin
+ * @author Nima Khodabandelu
+ * @version 2026-04-26
+ */
 import java.io.*;
 import java.util.*;
 
@@ -7,10 +16,12 @@ public class Backend{
     List<String> result = new ArrayList<>();
 
     try {
+    // Runs the Lisp script with the detected error code.
         Process p = Runtime.getRuntime().exec(
                 new String[]{"sbcl", "--script", "run.lisp", error}
         );
 
+    // Reads process output line by line using standard Java stream wrappers.
         BufferedReader reader = new BufferedReader(
                 new InputStreamReader(p.getInputStream())
         );
@@ -20,6 +31,7 @@ public class Backend{
             result.add(line);
         }
 
+    // Waits for the external process to finish before returning results.
         p.waitFor();
 
         if (result.isEmpty()) {
@@ -39,20 +51,24 @@ public class Backend{
     String result = "";
 
     try {
+    // Runs the Prolog query that maps the error to a likely root cause.
         Process p = Runtime.getRuntime().exec(
                 new String[]{
                         "swipl",
                         "-s", "fault.pl",
+                // -g runs this goal immediately and exits after halt.
                         "-g", "cause(" + error + ",X),write(X),halt."
                 }
         );
 
+            // Prolog prints a single line result, so one read is enough.
         BufferedReader reader = new BufferedReader(
                 new InputStreamReader(p.getInputStream())
         );
 
         result = reader.readLine();
 
+            // Waits for the Prolog process to fully complete.
         p.waitFor();
 
         if (result == null || result.isEmpty()) {
