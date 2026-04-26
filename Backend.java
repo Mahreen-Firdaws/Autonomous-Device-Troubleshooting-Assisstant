@@ -27,7 +27,7 @@ public class Backend{
         );
 
         String line;
-        while ((line = reader.readLine()) != null) {
+        while ((line = reader.readLine()) != null) { // go through each line (simplified via io lib)
             result.add(line);
         }
 
@@ -35,7 +35,7 @@ public class Backend{
         p.waitFor();
 
         if (result.isEmpty()) {
-            System.out.println("⚠ Lisp returned no steps.");
+            System.out.println("Lisp returned no steps.");
         }
 
     } catch (IOException e) {
