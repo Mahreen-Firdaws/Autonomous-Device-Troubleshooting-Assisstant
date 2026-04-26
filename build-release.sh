@@ -43,6 +43,8 @@ fi
 printf '[6/6] Copying scripts, assets, and launchers...\n'
 cp -R scripts "$DIST_DIR/"
 cp -R assets "$DIST_DIR/"
+cp -R scripts "$APP_DIR/"
+cp -R assets "$APP_DIR/"
 cp run.bat "$DIST_DIR/run.bat"
 cp run.sh "$DIST_DIR/run.sh"
 chmod +x "$DIST_DIR/run.sh"

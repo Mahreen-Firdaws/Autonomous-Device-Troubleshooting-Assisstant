@@ -53,6 +53,8 @@ if errorlevel 1 (
 echo [6/6] Copying scripts, assets, and launchers...
 xcopy /E /I /Y scripts "%DIST_DIR%\scripts" >nul
 xcopy /E /I /Y assets "%DIST_DIR%\assets" >nul
+xcopy /E /I /Y scripts "%APP_DIR%\scripts" >nul
+xcopy /E /I /Y assets "%APP_DIR%\assets" >nul
 copy /Y run.bat "%DIST_DIR%\run.bat" >nul
 copy /Y run.sh "%DIST_DIR%\run.sh" >nul
 
