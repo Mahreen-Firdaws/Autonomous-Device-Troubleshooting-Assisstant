@@ -222,8 +222,8 @@ Optional launch modes:
 - Shortcut JAR: dist/Troubleshooter/troubleshooter.jar
 - Direct JAR: dist/Troubleshooter/app/troubleshooter.jar
 
-Maintainer note: `build-release.bat` and `build-release.sh` currently create `app/troubleshooter.jar`.
-If you use the shortcut JAR at `dist/Troubleshooter/troubleshooter.jar`, add it during packaging.
+Maintainer note: `build-release.bat` and `build-release.sh` create `app/troubleshooter.jar` and copy it to `dist/Troubleshooter/troubleshooter.jar`.
+This keeps the shortcut JAR user-agnostic and avoids machine-specific path issues.
 
 
 ## Manual Build and Run

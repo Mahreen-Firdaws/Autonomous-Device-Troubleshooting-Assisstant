@@ -33,6 +33,10 @@ if ! jar --create --file "$APP_DIR/troubleshooter.jar" --main-class Troubleshoot
   printf 'ERROR: JAR packaging failed\n'
   exit 1
 fi
+if ! cp "$APP_DIR/troubleshooter.jar" "$DIST_DIR/troubleshooter.jar"; then
+  printf 'ERROR: Shortcut JAR copy failed\n'
+  exit 1
+fi
 
 printf '[5/6] Building minimal runtime with jlink...\n'
 if ! jlink --add-modules java.base,java.desktop --strip-debug --no-header-files --no-man-pages --compress=2 --output "$RUNTIME_DIR"; then

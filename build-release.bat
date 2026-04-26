@@ -42,6 +42,11 @@ if errorlevel 1 (
   echo ERROR: JAR packaging failed
   exit /b 1
 )
+copy /Y "%APP_DIR%\troubleshooter.jar" "%DIST_DIR%\troubleshooter.jar" >nul
+if errorlevel 1 (
+  echo ERROR: Shortcut JAR copy failed
+  exit /b 1
+)
 
 echo [5/6] Building minimal runtime with jlink...
 jlink --add-modules java.base,java.desktop --strip-debug --no-header-files --no-man-pages --compress=2 --output "%RUNTIME_DIR%"
