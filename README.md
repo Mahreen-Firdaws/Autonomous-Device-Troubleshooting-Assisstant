@@ -7,6 +7,34 @@ Choose a device and an error in the GUI, then the app shows:
 - Lisp provides troubleshooting steps
 - Prolog provides a likely root cause
 
+## Release Status
+
+Public release distribution is not enabled yet.
+
+For now, use the prepackaged application under `dist/Troubleshooter`.
+An archived ZIP package of this folder is also included in the repository for convenience.
+
+Important platform note:
+
+- The current prepackaged artifact is prepared from Windows.
+- macOS and other Unix-based distro users should compile from source on their own system.
+
+## Package Naming Convention
+
+Use a consistent ZIP filename so users can quickly identify platform and version.
+
+Recommended format:
+
+`troubleshooter-<platform>-v<version>.zip`
+
+Examples:
+
+- `troubleshooter-windows-v1.0.0.zip`
+
+Current repository package target:
+
+- `troubleshooter-windows-v<version>.zip`
+
 ## Project Structure
 
 ```text
@@ -27,7 +55,8 @@ Use the same launcher names in both source and packaged folders: run.bat on Wind
 
 ### Path A: End Users (recommended)
 
-If you downloaded the packaged release from the project releases page, use the quick end-user setup below.
+Windows users can use the prepackaged build in `dist/Troubleshooter` (or the included ZIP in this repository).
+macOS and Unix-based distro users should use Path B and compile from source.
 
 ### Path B: Developers (run from source)
 
@@ -63,11 +92,11 @@ Commands required on PATH for end users:
 
 Quick end-user setup:
 
-1. Download the release ZIP from the releases page
-2. Extract it to a folder you can find easily
-3. Install SBCL and SWI-Prolog if needed
-4. Open the extracted `dist/Troubleshooter` folder
-5. Run `run.bat` on Windows or `run.sh` on macOS/Linux
+1. Open `dist/Troubleshooter` directly, or extract the included packaged ZIP from this repository
+2. Install SBCL and SWI-Prolog if needed
+3. Run `run.bat` on Windows
+
+For macOS/Unix-based distro users: compile and run from source using `run.sh`.
 
 ### Developer dependencies (build from source or create releases)
 
@@ -143,7 +172,7 @@ If any command is not found, restart your terminal and ensure that tool is on PA
 
 ## Create a No-JDK Release (Developer Task)
 
-This creates the distributable ZIP that you upload to the releases page. End users do not need Java installed.
+This creates a distributable package from source. End users do not need Java installed.
 
 - Windows:
 
@@ -165,8 +194,8 @@ The output is created in:
 Recommended next step:
 
 1. Zip the `dist/Troubleshooter` folder
-2. Upload the ZIP to the project releases page
-3. Tell end users to download that ZIP instead of the source code
+2. Commit or share the ZIP directly until public releases are enabled
+3. Tell end users to use that package instead of running from source
 
 Package contents:
 
